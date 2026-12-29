@@ -18,6 +18,6 @@ services:
       - xui-data:/etc/x-ui
       - xui-cert:/root/cert
     ports:
-      - 7082:2053:web
+      - 2053:web
       - 8443:443
       - 8080:80
