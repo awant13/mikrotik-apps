@@ -1,0 +1,23 @@
+name: 3x-ui
+descr: 3x-ui panel for managing Xray proxies
+page: https://github.com/MHSanaei/3x-ui
+category: networking
+supported-archs:
+  - x86
+auto-update: false
+
+services:
+  3x-ui:
+    image: ghcr.io/mhsanaei/3x-ui:v3.8.5
+    container_name: 3x-ui
+    restart: unless-stopped
+    environment:
+      XRAY_VMESS_AEAD_FORCED: "false"
+      XUI_ENABLE_FAIL2BAN: "false"
+    volumes:
+      - xui-data:/etc/x-ui
+      - xui-cert:/root/cert
+    ports:
+      - 7082:2053:web
+      - 8443:443
+      - 8080:80
